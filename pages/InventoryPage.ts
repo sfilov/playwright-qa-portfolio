@@ -5,15 +5,21 @@ export class InventoryPage {
   readonly pageTitle: Locator;
   readonly addToCartBackpackButton: Locator;
   readonly cartBadge: Locator;
+  readonly cartLink: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.pageTitle = page.locator('.title');
     this.addToCartBackpackButton = page.locator('[data-test="add-to-cart-sauce-labs-backpack"]');
     this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
+    this.cartLink = page.locator('[data-test="shopping-cart-link"]');
   }
 
   async addBackpackToCart() {
     await this.addToCartBackpackButton.click();
+  }
+  
+  async openCart() {
+    await this.cartLink.click();
   }
 }
