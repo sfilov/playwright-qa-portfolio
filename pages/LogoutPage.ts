@@ -1,13 +1,18 @@
 import { Page, Locator } from "@playwright/test";
 
-import class LogoutPage {
+export class LogoutPage {
    readonly page: Page;
-   readonly HamburgerMenu: Locator;
-   readonly LogoutButton: Locator;
+   readonly hamburgerMenu: Locator;
+   readonly logoutButton: Locator;
 
    constructor (page: Page) {
      this.page = page;
-     this.HamburgerMenu = page.locator('[data-test="open-menu"]');
-     this.LogoutButton = page.locator('[data-test="logout-sidebar-link"]');
+     this.hamburgerMenu = page.locator('#react-burger-menu-btn');
+     this.logoutButton = page.locator('[data-test="logout-sidebar-link"]');
 }
+
+  async logout() {
+    await this.hamburgerMenu.click();
+    await this.logoutButton.click();
+  }
 }

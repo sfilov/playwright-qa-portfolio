@@ -3,10 +3,11 @@ import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
+import { LogoutPage } from '../pages/LogoutPage';
 
 test.describe('Authentication & E2E Checkout Flow', () => {
 
-  test('Successful login, add to cart and complete checkout', async ({ page }) => {
+  test('Successful login, add to cart and complete checkout and Logout', async ({ page }) => {
     const loginPage = new LoginPage(page);
     const inventoryPage = new InventoryPage(page);
     const cartPage = new CartPage(page);
@@ -24,7 +25,20 @@ test.describe('Authentication & E2E Checkout Flow', () => {
     await checkoutPage.finishOrder();
 
     await expect(checkoutPage.completeHeader).toHaveText('Thank you for your order!');
+
   });
+
+  test('Successful logout from the application', async ({ page }) => {
+      const loginPage = new LoginPage(page);
+      const logoutPage = new LogoutPage(page);
+
+      await loginPage.goto();
+      await loginPage.login('standard_user', 'secret_sauce');
+
+      await logoutPage.logout();
+
+      await expect(loginPage.loginButton).toBeVisible();
+    });
 
   test('Error message on invalid password', async ({ page }) => {
     const loginPage = new LoginPage(page);
