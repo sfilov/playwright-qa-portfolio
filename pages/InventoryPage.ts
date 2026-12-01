@@ -4,6 +4,7 @@ export class InventoryPage {
   readonly page: Page;
   readonly pageTitle: Locator;
   readonly addToCartBackpackButton: Locator;
+  readonly bikeLightAddButton: Locator;
   readonly cartBadge: Locator;
   readonly cartLink: Locator;
   readonly sortDropdown: Locator;
@@ -13,6 +14,7 @@ export class InventoryPage {
     this.page = page;
     this.pageTitle = page.locator('.title');
     this.addToCartBackpackButton = page.locator('[data-test="add-to-cart-sauce-labs-backpack"]');
+    this.bikeLightAddButton = page.locator('[data-test="add-to-cart-sauce-labs-bike-light"]');
     this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
     this.cartLink = page.locator('[data-test="shopping-cart-link"]');
     this.sortDropdown = page.locator('[data-test="product-sort-container"]');
@@ -21,6 +23,10 @@ export class InventoryPage {
 
   async addBackpackToCart() {
     await this.addToCartBackpackButton.click();
+  }
+
+  async addBikeLightToCart() {
+    await this.bikeLightAddButton.click();
   }
   
   async openCart() {
